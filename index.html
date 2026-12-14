@@ -1,148 +1,433 @@
+
 <!doctype html>
 <html lang="en">
- 
-<div style="display:flex;gap:10px;justify-content:center;margin:12px">
-  <button onclick="openSignup()">Sign Up</button>
-  <button onclick="showLogin()">Login</button>
-</div>
- 
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b18">
-<meta name="description" content="SELFCRAFT AI turns your ideas into working web tools. Describe, build, preview and improve.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="SELFCRAFT AI turns your ideas into working web tools.">
 <title>SELFCRAFT AI — Build what you imagine</title>
-<style>
-:root{--bg:#070b18;--panel:#0e162b;--panel2:#111d36;--line:#243352;--text:#eef4ff;--muted:#9aabc8;--blue:#6d8cff;--cyan:#4de0d0;--danger:#ff8e9b;--radius:18px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#182b56 0,transparent 42%),radial-gradient(ellipse at 100% 0,#102e43 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,textarea,input{font:inherit}.shell{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#061020;font-weight:950;font-size:20px;box-shadow:0 8px 28px #4de0d033}.status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}.hero{text-align:center;max-width:800px;margin:0 auto 30px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(36px,7vw,66px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}.grad{background:linear-gradient(90deg,#fff,#8ea8ff 48%,#59e8d6);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:17px;margin:0 auto;max-width:650px}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.panel{background:linear-gradient(180deg,#111b32ed,#0b1326f2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 18px 55px #0003;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.hint{font-size:12px;color:var(--muted)}.modes{display:flex;gap:8px;margin-bottom:13px}.mode{border:1px solid var(--line);background:#0a1224;color:var(--muted);border-radius:10px;padding:8px 13px;cursor:pointer}.mode.active{background:#263b6b;color:white;border-color:#5777ca}textarea{width:100%;min-height:190px;resize:vertical;background:#080f20;border:1px solid #2a3b5d;color:var(--text);border-radius:13px;padding:15px;outline:none}textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6d8cff20}textarea::placeholder{color:#7083a5}.actions{display:flex;gap:10px;align-items:center;margin-top:13px;flex-wrap:wrap}.primary{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(100deg,#6c83ff,#42d9cb);color:#061020;font-weight:850;cursor:pointer}.primary:disabled{opacity:.55;cursor:wait}.secondary{border:1px solid var(--line);background:#111c33;color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer}.note{color:var(--muted);font-size:12px;margin-top:12px}.result-empty{min-height:270px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}.spark{font-size:34px;margin-bottom:10px}.result{display:none}.result.show{display:block}.result h3{margin:0 0 8px}.result p{color:#c2cee4;margin:0 0 14px;white-space:pre-wrap}.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:16px}.tab{background:none;border:0;color:var(--muted);padding:9px 11px;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:white;border-color:var(--cyan)}.codebox{display:none;max-height:280px;overflow:auto;background:#060b16;border:1px solid #1e2c48;border-radius:12px;padding:13px;margin-top:12px}.codebox.active{display:block}.codebox pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#c9e6ff;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.preview{width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:12px}.error{color:var(--danger);font-size:13px;white-space:pre-wrap;margin-top:12px}.footer{text-align:center;color:#7183a4;font-size:12px;padding:28px 0 10px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.feature{padding:15px;border:1px solid var(--line);border-radius:14px;background:#0b1428aa}.feature b{display:block;margin-bottom:4px}.feature span{font-size:12px;color:var(--muted)}
-.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.save-status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:18px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#020611d9;z-index:20;padding:18px;overflow:auto}.modal-backdrop.open{display:grid;place-items:center}.modal{width:min(680px,100%);max-height:85vh;overflow:auto;background:#0e162b;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 70px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.modal-head h2{margin:0;font-size:18px}.project-list{display:grid;gap:10px}.project-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#091326}.project-item strong{display:block;overflow-wrap:anywhere}.project-meta{font-size:12px;color:var(--muted);margin:4px 0 10px}.project-item-actions{display:flex;gap:8px;flex-wrap:wrap}.empty-projects{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.danger-btn{border-color:#713b50;color:#ffb5bf}
-@media(max-width:760px){.shell{padding:15px}.top{margin-bottom:30px}.workspace{grid-template-columns:1fr}.hero p{font-size:15px}.features{grid-template-columns:1fr}.panel{padding:16px}.preview{height:300px}}
-</style></head>
-<body><main class="shell">
-<header class="top"><div class="brand"><div class="logo">S</div><span>SELFCRAFT <span style="color:var(--cyan)">AI</span></span></div><div class="status" id="apiStatus">● Checking AI connection…</div></header>
-<section class="hero"><div class="eyebrow">Your idea. Built with AI.</div><h1>Build what you <span class="grad">imagine.</span></h1><p>Describe a tool you need. SELFCRAFT AI plans it, generates starter code and lets you preview the result.</p></section>
-<section class="features"><div class="feature"><b>✦ Describe</b><span>Explain the tool you want in simple words.</span></div><div class="feature"><b>⌘ Generate</b><span>Get a plan and editable HTML, CSS and JavaScript.</span></div><div class="feature"><b>◫ Preview</b><span>See a safe preview and download your files.</span></div></section>
-<section class="workspace"><div class="panel"><div class="panel-head"><h2>1. Tell us your idea</h2><span class="hint">AI Builder</span></div><div class="modes"><button class="mode active" data-mode="build">Build a tool</button><button class="mode" data-mode="improve">Improve code</button></div><textarea id="prompt" maxlength="6000" placeholder="Example: Build a simple invoice generator for a small shop. Include customer name, items, quantity, price, tax, total and a print button."></textarea><div class="actions"><button class="primary" id="generate">✦ Generate with AI</button><button class="secondary" id="clear">Clear</button></div><div class="note">Do not enter passwords, API keys, or private customer information. AI output may need review before real-world use.</div><div id="error" class="error"></div></div>
-<div class="panel"><div class="panel-head"><h2>2. Your creation</h2><span class="hint" id="resultState">Waiting for an idea</span></div><div class="result-empty" id="empty"><div><div class="spark">✧</div><b>Your workspace is ready</b><div class="hint">Your plan, code and preview will appear here.</div></div></div><div class="result" id="result"><h3 id="toolTitle">Your new tool</h3><p id="toolPlan"></p><div class="result-actions"><button class="secondary" id="downloadHtml">Download HTML</button><button class="secondary" id="downloadCss">Download CSS</button><button class="secondary" id="downloadJs">Download JS</button><button class="secondary" id="copyAll">Copy all code</button></div>
-<div class="project-actions"><button class="primary" id="saveProject">Save Project</button><button class="secondary" id="myProjects">My Projects</button></div><div class="save-status" id="saveStatus" aria-live="polite"></div>
-<div class="tabs"><button class="tab active" data-tab="preview">Preview</button><button class="tab" data-tab="html">HTML</button><button class="tab" data-tab="css">CSS</button><button class="tab" data-tab="js">JS</button></div><iframe class="preview" id="preview" title="Generated tool preview" sandbox="allow-scripts"></iframe><div class="codebox" id="box-html"><pre id="code-html"></pre></div><div class="codebox" id="box-css"><pre id="code-css"></pre></div><div class="codebox" id="box-js"><pre id="code-js"></pre></div></div></div></section>
-<footer class="footer">SELFCRAFT AI · Smart Tools. One Simple Platform.<br>AI-generated code is a starting point. Review and test before publishing.</footer></main>
 
-<div class="modal-backdrop" id="projectsModal" role="dialog" aria-modal="true" aria-labelledby="projectsHeading"><div class="modal"><div class="modal-head"><h2 id="projectsHeading">My Projects</h2><button class="secondary" id="closeProjects">Close</button></div><div id="projectList" class="project-list"></div><p class="note">Projects are saved only in this browser on this device. Clearing browser data may delete them.</p></div></div>
+<style>
+:root{--bg:#070b18;--panel:#0e162b;--panel2:#111d36;--line:#243352;--text:#eef4ff;--muted:#9aabc8;--blue:#6d8cff;--cyan:#4de0d0;--danger:#ff8e9b;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% -10%,#182b56 0,transparent 42%),radial-gradient(ellipse at 100% 0,#102e43 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,textarea,input{font:inherit}
+.shell{max-width:1180px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#061020;font-weight:950;font-size:20px}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.auth-top-btn{border:1px solid var(--line);background:#111c33;color:white;border-radius:10px;padding:8px 13px;cursor:pointer}
+.auth-top-btn.signup{background:linear-gradient(100deg,#6c83ff,#42d9cb);color:#061020;border:0;font-weight:800}
+.hero{text-align:center;max-width:800px;margin:0 auto 30px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,7vw,66px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}
+.grad{background:linear-gradient(90deg,#fff,#8ea8ff 48%,#59e8d6);color:transparent;background-clip:text}
+.hero p{color:var(--muted);font-size:17px;margin:0 auto;max-width:650px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.panel{background:linear-gradient(180deg,#111b32ed,#0b1326f2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 18px 55px #0003;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.panel h2{font-size:16px;margin:0}
+.hint{font-size:12px;color:var(--muted)}
+.modes{display:flex;gap:8px;margin-bottom:13px}
+.mode{border:1px solid var(--line);background:#0a1224;color:var(--muted);border-radius:10px;padding:8px 13px;cursor:pointer}
+.mode.active{background:#263b6b;color:white;border-color:#5777ca}
+textarea{width:100%;min-height:190px;resize:vertical;background:#080f20;border:1px solid #2a3b5d;color:var(--text);border-radius:13px;padding:15px;outline:none}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6d8cff20}
+textarea::placeholder{color:#7083a5}
+.actions{display:flex;gap:10px;align-items:center;margin-top:13px;flex-wrap:wrap}
+.primary{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(100deg,#6c83ff,#42d9cb);color:#061020;font-weight:850;cursor:pointer}
+.primary:disabled{opacity:.55;cursor:wait}
+.secondary{border:1px solid var(--line);background:#111c33;color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+.result-empty{min-height:270px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
+.spark{font-size:34px;margin-bottom:10px}
+.result{display:none}
+.result.show{display:block}
+.result h3{margin:0 0 8px}
+.result p{color:#c2cee4;margin:0 0 14px;white-space:pre-wrap}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:16px}
+.tab{background:none;border:0;color:var(--muted);padding:9px 11px;cursor:pointer;border-bottom:2px solid transparent}
+.tab.active{color:white;border-color:var(--cyan)}
+.codebox{display:none;max-height:280px;overflow:auto;background:#060b16;border:1px solid #1e2c48;border-radius:12px;padding:13px;margin-top:12px}
+.codebox.active{display:block}
+.codebox pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#c9e6ff;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.preview{width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:12px}
+.error{color:var(--danger);font-size:13px;white-space:pre-wrap;margin-top:12px}
+.footer{text-align:center;color:#7183a4;font-size:12px;padding:28px 0 10px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.feature{padding:15px;border:1px solid var(--line);border-radius:14px;background:#0b1428aa}
+.feature b{display:block;margin-bottom:4px}
+.feature span{font-size:12px;color:var(--muted)}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.save-status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:18px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#020611d9;z-index:20;padding:18px;overflow:auto}
+.modal-backdrop.open{display:grid;place-items:center}
+.modal{width:min(680px,100%);max-height:85vh;overflow:auto;background:#0e162b;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 70px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.modal-head h2{margin:0;font-size:18px}
+.project-list{display:grid;gap:10px}
+.project-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#091326}
+.project-item strong{display:block;overflow-wrap:anywhere}
+.project-meta{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.project-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty-projects{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.danger-btn{border-color:#713b50;color:#ffb5bf}
+.auth-backdrop{display:none;position:fixed;inset:0;z-index:99999;background:#020611eF;padding:18px;align-items:center;justify-content:center;overflow:auto}
+.auth-backdrop.open{display:flex}
+.auth-card{width:100%;max-width:390px;background:#111c32;padding:26px;border-radius:18px;border:1px solid #263b60;box-shadow:0 20px 70px #0009}
+.auth-card h2{text-align:center;color:#55aaff;margin:0 0 8px}
+.auth-card h3{margin:12px 0}
+.auth-input{display:block;width:100%;padding:13px;margin:12px 0;background:#080f20;color:white;border:1px solid #344769;border-radius:9px;outline:none}
+.auth-input:focus{border-color:#55aaff}
+.auth-submit{width:100%;padding:14px;background:#1685ff;color:white;border:0;border-radius:8px;font-weight:800;cursor:pointer;margin-top:8px}
+.auth-close{width:100%;padding:11px;background:#263b60;color:white;border:0;border-radius:8px;cursor:pointer;margin-top:8px}
+.auth-switch{text-align:center;margin:16px 0 8px;color:#c2cee4;font-size:14px}
+.auth-switch a{color:#55aaff;cursor:pointer}
+.auth-message{font-size:13px;min-height:20px;white-space:pre-wrap;color:#4de0d0}
+@media(max-width:760px){.shell{padding:15px}.top{margin-bottom:30px}.workspace{grid-template-columns:1fr}.hero p{font-size:15px}.features{grid-template-columns:1fr}.panel{padding:16px}.preview{height:300px}}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<header class="top">
+<div class="brand"><div class="logo">S</div><span>SELFCRAFT <span style="color:var(--cyan)">AI</span></span></div>
+<div class="top-right">
+<div class="status" id="apiStatus">● Checking AI connection…</div>
+<button class="auth-top-btn" onclick="showLogin()">Login</button>
+<button class="auth-top-btn signup" onclick="openSignup()">Sign Up</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="eyebrow">Your idea. Built with AI.</div>
+<h1>Build what you <span class="grad">imagine.</span></h1>
+<p>Describe a tool you need. SELFCRAFT AI plans it, generates starter code and lets you preview the result.</p>
+</section>
+
+<section class="features">
+<div class="feature"><b>✦ Describe</b><span>Explain the tool you want in simple words.</span></div>
+<div class="feature"><b>⌘ Generate</b><span>Get a plan and editable HTML, CSS and JavaScript.</span></div>
+<div class="feature"><b>◫ Preview</b><span>See a safe preview and download your files.</span></div>
+</section>
+
+<section class="workspace">
+<div class="panel">
+<div class="panel-head"><h2>1. Tell us your idea</h2><span class="hint">AI Builder</span></div>
+<div class="modes">
+<button class="mode active" data-mode="build">Build a tool</button>
+<button class="mode" data-mode="improve">Improve code</button>
+</div>
+<textarea id="prompt" maxlength="6000" placeholder="Example: Build a simple invoice generator for a small shop. Include customer name, items, quantity, price, tax, total and a print button."></textarea>
+<div class="actions">
+<button class="primary" id="generate">✦ Generate with AI</button>
+<button class="secondary" id="clear">Clear</button>
+</div>
+<div class="note">Do not enter passwords, API keys, or private customer information. AI output may need review before real-world use.</div>
+<div id="error" class="error"></div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h2>2. Your creation</h2><span class="hint" id="resultState">Waiting for an idea</span></div>
+<div class="result-empty" id="empty">
+<div><div class="spark">✧</div><b>Your workspace is ready</b><div class="hint">Your plan, code and preview will appear here.</div></div>
+</div>
+
+<div class="result" id="result">
+<h3 id="toolTitle">Your new tool</h3>
+<p id="toolPlan"></p>
+<div class="result-actions">
+<button class="secondary" id="downloadHtml">Download HTML</button>
+<button class="secondary" id="downloadCss">Download CSS</button>
+<button class="secondary" id="downloadJs">Download JS</button>
+<button class="secondary" id="copyAll">Copy all code</button>
+</div>
+<div class="project-actions">
+<button class="primary" id="saveProject">Save Project</button>
+<button class="secondary" id="myProjects">My Projects</button>
+</div>
+<div class="save-status" id="saveStatus" aria-live="polite"></div>
+<div class="tabs">
+<button class="tab active" data-tab="preview">Preview</button>
+<button class="tab" data-tab="html">HTML</button>
+<button class="tab" data-tab="css">CSS</button>
+<button class="tab" data-tab="js">JS</button>
+</div>
+<iframe class="preview" id="preview" title="Generated tool preview" sandbox="allow-scripts"></iframe>
+<div class="codebox" id="box-html"><pre id="code-html"></pre></div>
+<div class="codebox" id="box-css"><pre id="code-css"></pre></div>
+<div class="codebox" id="box-js"><pre id="code-js"></pre></div>
+</div>
+</div>
+</section>
+
+<footer class="footer">SELFCRAFT AI · Smart Tools. One Simple Platform.<br>AI-generated code is a starting point. Review and test before publishing.</footer>
+</main>
+
+<div class="modal-backdrop" id="projectsModal" role="dialog" aria-modal="true" aria-labelledby="projectsHeading">
+<div class="modal">
+<div class="modal-head"><h2 id="projectsHeading">My Projects</h2><button class="secondary" id="closeProjects">Close</button></div>
+<div id="projectList" class="project-list"></div>
+<p class="note">Projects are saved only in this browser on this device. Clearing browser data may delete them.</p>
+</div>
+</div>
+
+<!-- SIGNUP / LOGIN PANEL -->
+<div class="auth-backdrop" id="authPanel">
+<div class="auth-card">
+<h2>SELFCRAFT AI</h2>
+<h3 id="authTitle">Create Account</h3>
+<input class="auth-input" id="authName" placeholder="Your Name" autocomplete="name">
+<input class="auth-input" id="authEmail" type="email" placeholder="Email" autocomplete="email">
+<input class="auth-input" id="authPassword" type="password" placeholder="Password (12+ characters)" autocomplete="new-password">
+<button class="auth-submit" id="authSubmit" onclick="submitAuth()">Sign Up</button>
+<p class="auth-message" id="authMessage" aria-live="polite"></p>
+<p class="auth-switch" id="authSwitch">Already have an account? <a onclick="showLogin()">Login</a></p>
+<button class="auth-close" onclick="closeAuth()">Close</button>
+</div>
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
 let mode='build',current={html:'',css:'',js:''},currentProjectId=null;
 const STORAGE_KEY='selfcraft_ai_projects_v1';
-document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));mode=b.dataset.mode;$('prompt').placeholder=mode==='build'?'Example: Build a simple invoice generator for a small shop…':'Paste your existing HTML, CSS or JavaScript and explain what you want improved…'}));
-async function check(){try{const r=await fetch('/api/health');const d=await r.json();$('apiStatus').textContent=d.ok?'● AI backend connected':'● Backend needs setup';$('apiStatus').style.color=d.ok?'var(--cyan)':'var(--danger)'}catch{$('apiStatus').textContent='● AI backend not connected';$('apiStatus').style.color='var(--danger)'}}check();
+
+/* AUTHENTICATION UI */
+let authMode='signup';
+
+function openSignup(){
+ authMode='signup';
+ $('authPanel').classList.add('open');
+ $('authTitle').textContent='Create Account';
+ $('authName').style.display='block';
+ $('authName').required=true;
+ $('authPassword').setAttribute('autocomplete','new-password');
+ $('authSubmit').textContent='Sign Up';
+ $('authSwitch').innerHTML='Already have an account? <a onclick="showLogin()">Login</a>';
+ $('authMessage').textContent='';
+}
+
+function showLogin(){
+ authMode='login';
+ $('authPanel').classList.add('open');
+ $('authTitle').textContent='Welcome Back';
+ $('authName').style.display='none';
+ $('authName').required=false;
+ $('authPassword').setAttribute('autocomplete','current-password');
+ $('authSubmit').textContent='Login';
+ $('authSwitch').innerHTML='New here? <a onclick="openSignup()">Create Account</a>';
+ $('authMessage').textContent='';
+}
+
+function closeAuth(){
+ $('authPanel').classList.remove('open');
+}
+
+async function submitAuth(){
+ const name=$('authName').value.trim();
+ const email=$('authEmail').value.trim();
+ const password=$('authPassword').value;
+ const message=$('authMessage');
+
+ if(!email||!password||(authMode==='signup'&&!name)){
+  message.textContent='Please fill all required fields.';
+  return;
+ }
+ if(authMode==='signup'&&password.length<12){
+  message.textContent='Password must be at least 12 characters.';
+  return;
+ }
+
+ const button=$('authSubmit');
+ button.disabled=true;
+ button.textContent='Please wait...';
+ message.textContent='Connecting...';
+
+ try{
+  const response=await fetch('/api/'+authMode,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   credentials:'same-origin',
+   body:JSON.stringify({name,email,password})
+  });
+
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok){
+   throw new Error(result.error||result.message||'Request failed. Please try again.');
+  }
+
+  message.textContent=result.message||(authMode==='signup'?'Account created successfully!':'Login successful!');
+  if(authMode==='signup'){
+   $('authPassword').value='';
+  }
+ }catch(error){
+  message.textContent=error.message||'Connection error. Please try again.';
+ }finally{
+  button.disabled=false;
+  button.textContent=authMode==='signup'?'Sign Up':'Login';
+ }
+}
+
+/* AI BUILDER */
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));
+ mode=b.dataset.mode;
+ $('prompt').placeholder=mode==='build'?'Example: Build a simple invoice generator for a small shop…':'Paste your existing HTML, CSS or JavaScript and explain what you want improved…';
+}));
+
+async function check(){
+ try{
+  const r=await fetch('/api/health');
+  const d=await r.json();
+  $('apiStatus').textContent=d.ok?'● AI backend connected':'● Backend needs setup';
+  $('apiStatus').style.color=d.ok?'var(--cyan)':'var(--danger)';
+ }catch{
+  $('apiStatus').textContent='● AI backend not connected';
+  $('apiStatus').style.color='var(--danger)';
+ }
+}
+check();
+
 function safeText(s){return String(s||'')}
-function showTab(t){$('preview').style.display=t==='preview'?'block':'none';['html','css','js'].forEach(k=>$('box-'+k).classList.toggle('active',t===k))}
+
+function showTab(t){
+ $('preview').style.display=t==='preview'?'block':'none';
+ ['html','css','js'].forEach(k=>$('box-'+k).classList.toggle('active',t===k));
+}
+
 function showGenerated(out){
  current={html:safeText(out.html),css:safeText(out.css),js:safeText(out.js)};
  $('toolTitle').textContent=safeText(out.title)||'Your new tool';
  $('toolPlan').textContent=safeText(out.plan)||'Your tool is ready to preview.';
- $('code-html').textContent=current.html;$('code-css').textContent=current.css;$('code-js').textContent=current.js;
- $('preview').srcdoc=`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${current.css.replace(/<\/style/gi,'<\\/style')}</style></head><body>${current.html}<script>${current.js.replace(/<\/script/gi,'<\\/script')}<\/script></body></html>`;
- $('empty').style.display='none';$('result').classList.add('show');$('resultState').textContent='Generated';
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='preview'));showTab('preview');
-}
-$('generate').addEventListener('click',async()=>{const prompt=$('prompt').value.trim();$('error').textContent='';if(prompt.length<8){$('error').textContent='Please describe your tool in a little more detail.';return}const btn=$('generate');btn.disabled=true;btn.textContent='Generating…';$('resultState').textContent='Working with AI';try{const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,mode})});const data=await res.json();if(!res.ok)throw new Error(data.error||'AI request failed');const out=data.result;if(!out||typeof out!=='object')throw new Error('The AI response was not in the expected format. Please try again.');showGenerated(out);currentProjectId=null;$('saveStatus').textContent='New project — save it to keep a copy.'}catch(e){$('error').textContent=e.message;$('resultState').textContent='Could not generate'}finally{btn.disabled=false;btn.textContent='✦ Generate with AI'}});
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));showTab(b.dataset.tab)}));
-function download(name,content,type){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('downloadHtml').onclick=()=>download('index.html',current.html,'text/html');$('downloadCss').onclick=()=>download('style.css',current.css,'text/css');$('downloadJs').onclick=()=>download('script.js',current.js,'text/javascript');
-$('copyAll').onclick=async()=>{const all=`<!-- HTML -->\n${current.html}\n/* CSS */\n${current.css}\n// JavaScript\n${current.js}`;try{await navigator.clipboard.writeText(all);$('resultState').textContent='Code copied'}catch{$('error').textContent='Clipboard permission unavailable. Use the individual download buttons.'}};
-$('clear').onclick=()=>{$('prompt').value='';$('error').textContent=''};
-function readProjects(){try{const raw=localStorage.getItem(STORAGE_KEY);const data=raw?JSON.parse(raw):[];return Array.isArray(data)?data:[]}catch{return []}}
-function writeProjects(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
-function saveCurrentProject(){
- if(!current.html&&!current.css&&!current.js){$('saveStatus').textContent='Generate a project before saving.';return}
- const items=readProjects();const now=new Date().toISOString();const existing=items.findIndex(p=>p.id===currentProjectId);
- const project={id:currentProjectId||('p_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)),title:$('toolTitle').textContent||'Untitled Project',plan:$('toolPlan').textContent||'',prompt:$('prompt').value,mode,html:current.html,css:current.css,js:current.js,updatedAt:now};
- if(existing>=0){items[existing]=project}else{items.unshift(project)}
- try{writeProjects(items);currentProjectId=project.id;$('saveStatus').textContent='✓ Project saved on this device.'}
- catch(e){$('saveStatus').textContent='Could not save. Browser storage may be full.'}
-}
-function openProject(id){
- const p=readProjects().find(x=>x.id===id);if(!p)return;
- currentProjectId=p.id;mode=p.mode==='improve'?'improve':'build';
- document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- $('prompt').value=p.prompt||'';showGenerated({title:p.title,plan:p.plan,html:p.html,css:p.css,js:p.js});
- $('saveStatus').textContent='Opened saved project. Save again after changes.';
- $('projectsModal').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
-}
-function renderProjects(){
- const items=readProjects();const list=$('projectList');list.textContent='';
- if(!items.length){const empty=document.createElement('div');empty.className='empty-projects';empty.textContent='No saved projects yet. Generate a tool and tap Save Project.';list.appendChild(empty);return}
- items.forEach(p=>{
-  const card=document.createElement('div');card.className='project-item';
-  const title=document.createElement('strong');title.textContent=p.title||'Untitled Project';
-  const meta=document.createElement('div');meta.className='project-meta';meta.textContent='Last saved: '+(p.updatedAt?new Date(p.updatedAt).toLocaleString():'Unknown');
-  const actions=document.createElement('div');actions.className='project-item-actions';
-  const open=document.createElement('button');open.className='secondary';open.textContent='Open';open.addEventListener('click',()=>openProject(p.id));
-  const del=document.createElement('button');del.className='secondary danger-btn';del.textContent='Delete';del.addEventListener('click',()=>{if(!confirm('Delete this saved project from this browser?'))return;writeProjects(readProjects().filter(x=>x.id!==p.id));if(currentProjectId===p.id)currentProjectId=null;renderProjects()});
-  actions.append(open,del);card.append(title,meta,actions);list.appendChild(card);
- });
-}
-$('saveProject').addEventListener('click',saveCurrentProject);
-$('myProjects').addEventListener('click',()=>{renderProjects();$('projectsModal').classList.add('open')});
-$('closeProjects').addEventListener('click',()=>$('projectsModal').classList.remove('open'));
-$('projectsModal').addEventListener('click',e=>{if(e.target===$('projectsModal'))$('projectsModal').classList.remove('open')});
- 
-<!-- SELFCRAFT AI AUTH -->
-<div id="authPanel" style="display:none;position:fixed;inset:0;z-index:99999;background:#080d1b;color:white;align-items:center;justify-content:center;padding:20px;font-family:Arial">
-  <div style="width:100%;max-width:380px;background:#111c32;padding:28px;border-radius:18px;border:1px solid #263b60">
-    <h2 style="text-align:center;color:#55aaff">SELFCRAFT AI</h2>
-    <h3 id="authTitle">Create Account</h3>
-    <input id="authName" placeholder="Your Name" style="display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box">
-    <input id="authEmail" type="email" placeholder="Email" style="display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box">
-    <input id="authPassword" type="password" placeholder="Password (12+ characters)" style="display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box">
-    <button onclick="submitAuth()" style="width:100%;padding:14px;background:#1685ff;color:white;border:0;border-radius:8px">Sign Up</button>
-    <p id="authMessage"></p>
-    <p style="text-align:center">Already have an account? <a href="#" onclick="showLogin();return false" style="color:#55aaff">Login</a></p>
-    <button onclick="closeAuth()" style="width:100%;padding:10px;background:#263b60;color:white;border:0;border-radius:8px">Close</button>
-  </div>
-</div>
-<script>
-let authMode = "signup";
+ $('code-html').textContent=current.html;
+ $('code-css').textContent=current.css;
+ $('code-js').textContent=current.js;
 
-function openSignup(){
-  authMode="signup";
-  document.getElementById("authPanel").style.display="flex";
-  document.getElementById("authTitle").textContent="Create Account";
-  document.getElementById("authName").style.display="block";
+ $('preview').srcdoc=`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${current.css.replace(/<\/style/gi,'<\\/style')}</style></head><body>${current.html}<script>${current.js.replace(/<\/script/gi,'<\\/script')}<\/script></body></html>`;
+
+ $('empty').style.display='none';
+ $('result').classList.add('show');
+ $('resultState').textContent='Generated';
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='preview'));
+ showTab('preview');
 }
-function showLogin(){
-  authMode="login";
-  document.getElementById("authTitle").textContent="Welcome Back";
-  document.getElementById("authName").style.display="none";
-  document.querySelector("#authPanel button").textContent="Login";
+
+$('generate').addEventListener('click',async()=>{
+ const prompt=$('prompt').value.trim();
+ $('error').textContent='';
+ if(prompt.length<8){
+  $('error').textContent='Please describe your tool in a little more detail.';
+  return;
+ }
+ const btn=$('generate');
+ btn.disabled=true;
+ btn.textContent='Generating…';
+ $('resultState').textContent='Working with AI';
+ try{
+  const res=await fetch('/api/generate',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({prompt,mode})
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||'AI request failed');
+  const out=data.result;
+  if(!out||typeof out!=='object')throw new Error('The AI response was not in the expected format. Please try again.');
+  showGenerated(out);
+  currentProjectId=null;
+  $('saveStatus').textContent='New project — save it to keep a copy.';
+ }catch(e){
+  $('error').textContent=e.message;
+  $('resultState').textContent='Could not generate';
+ }finally{
+  btn.disabled=false;
+  btn.textContent='✦ Generate with AI';
+ }
+});
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ showTab(b.dataset.tab);
+}));
+
+function download(name,content,type){
+ const a=document.createElement('a');
+ const u=URL.createObjectURL(new Blob([content],{type}));
+ a.href=u;
+ a.download=name;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
-function closeAuth(){
-  document.getElementById("authPanel").style.display="none";
+
+$('downloadHtml').onclick=()=>download('index.html',current.html,'text/html');
+$('downloadCss').onclick=()=>download('style.css',current.css,'text/css');
+$('downloadJs').onclick=()=>download('script.js',current.js,'text/javascript');
+
+$('copyAll').onclick=async()=>{
+ const all=`<!-- HTML -->\n${current.html}\n/* CSS */\n${current.css}\n// JavaScript\n${current.js}`;
+ try{
+  await navigator.clipboard.writeText(all);
+  $('resultState').textContent='Code copied';
+ }catch{
+  $('error').textContent='Clipboard permission unavailable. Use the individual download buttons.';
+ }
+};
+
+$('clear').onclick=()=>{
+ $('prompt').value='';
+ $('error').textContent='';
+};
+
+/* LOCAL PROJECT STORAGE */
+function readProjects(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  const data=raw?JSON.parse(raw):[];
+  return Array.isArray(data)?data:[];
+ }catch{return []}
 }
-async function submitAuth(){
-  const name=document.getElementById("authName").value.trim();
-  const email=document.getElementById("authEmail").value.trim();
-  const password=document.getElementById("authPassword").value;
-  const message=document.getElementById("authMessage");
-  if(!email || !password || (authMode==="signup" && !name)){
-    message.textContent="Please fill all required fields.";
-    return;
-  }
-  message.textContent="Please wait...";
-  try{
-    const response=await fetch("/api/"+authMode,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      credentials:"same-origin",
-      body:JSON.stringify({name,email,password})
-    });
-    const result=await response.json();
-    message.textContent=result.message || result.error || (response.ok ? "Success!" : "Request failed");
-  }catch(error){
-    message.textContent="Connection error. Please try again.";
-  }
+
+function writeProjects(items){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
 }
-</script>
-</body>
- 
-</script></body></html>
+
+function saveCurrentProject(){
+ if(!current.html&&!current.css&&!current.js){
+  $('saveStatus').textContent='Generate a project before saving.';
+  return;
+ }
+ const items=readProjects();
+ const now=new Date().toISOString();
+ const existing=items.findIndex(p=>p.id===currentProjectId);
+ const project={
+  id:currentProjectId||('p_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)),
+  title:$('toolTitle').textContent||'Untitled Project',
+  plan:$('toolPlan').textContent||'',
+  prompt:$('prompt').value,
+  mode,
+  html:current.html,
+  css:current.css,
+  js:current.js,
+  updatedAt:now
+ };
+ if(existing>=0){items[existing]=project}else{items.unshift(project)}
+ try{
+  writeProjects(items);
+  currentProjectId=project.id;
+  $('saveStatus').textContent='✓ Project saved on this device.';
+ }catch(e){
+  $('saveStatus').textContent='Could not save. Browser storage may be full.';
+ }
+}
+
+function openProject(id){
+ const p=readProjects().find(x=>x.id===id);
+ if(!p)return;
+ currentProjectId=p.id;
+ mode=p.mode==='improve'?'improve':'build';
+ document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b
