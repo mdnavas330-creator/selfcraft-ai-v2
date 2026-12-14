@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="en">
+ 
+<div style="display:flex;gap:10px;justify-content:center;margin:12px">
+  <button onclick="openSignup()">Sign Up</button>
+  <button onclick="showLogin()">Login</button>
+</div>
+ 
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b18">
 <meta name="description" content="SELFCRAFT AI turns your ideas into working web tools. Describe, build, preview and improve.">
@@ -80,5 +86,63 @@ $('saveProject').addEventListener('click',saveCurrentProject);
 $('myProjects').addEventListener('click',()=>{renderProjects();$('projectsModal').classList.add('open')});
 $('closeProjects').addEventListener('click',()=>$('projectsModal').classList.remove('open'));
 $('projectsModal').addEventListener('click',e=>{if(e.target===$('projectsModal'))$('projectsModal').classList.remove('open')});
+ 
+<!-- SELFCRAFT AI AUTH -->
+<div id="authPanel" style="display:none;position:fixed;inset:0;z-index:99999;background:#080d1b;color:white;align-items:center;justify-content:center;padding:20px;font-family:Arial">
+  <div style="width:100%;max-width:380px;background:#111c32;padding:28px;border-radius:18px;border:1px solid #263b60">
+    <h2 style="text-align:center;color:#55aaff">SELFCRAFT AI</h2>
+    <h3 id="authTitle">Create Account</h3>
+    <input id="authName" placeholder="Your Name" style="display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box">
+    <input id="authEmail" type="email" placeholder="Email" style="display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box">
+    <input id="authPassword" type="password" placeholder="Password (12+ characters)" style="display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box">
+    <button onclick="submitAuth()" style="width:100%;padding:14px;background:#1685ff;color:white;border:0;border-radius:8px">Sign Up</button>
+    <p id="authMessage"></p>
+    <p style="text-align:center">Already have an account? <a href="#" onclick="showLogin();return false" style="color:#55aaff">Login</a></p>
+    <button onclick="closeAuth()" style="width:100%;padding:10px;background:#263b60;color:white;border:0;border-radius:8px">Close</button>
+  </div>
+</div>
+<script>
+let authMode = "signup";
+
+function openSignup(){
+  authMode="signup";
+  document.getElementById("authPanel").style.display="flex";
+  document.getElementById("authTitle").textContent="Create Account";
+  document.getElementById("authName").style.display="block";
+}
+function showLogin(){
+  authMode="login";
+  document.getElementById("authTitle").textContent="Welcome Back";
+  document.getElementById("authName").style.display="none";
+  document.querySelector("#authPanel button").textContent="Login";
+}
+function closeAuth(){
+  document.getElementById("authPanel").style.display="none";
+}
+async function submitAuth(){
+  const name=document.getElementById("authName").value.trim();
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const message=document.getElementById("authMessage");
+  if(!email || !password || (authMode==="signup" && !name)){
+    message.textContent="Please fill all required fields.";
+    return;
+  }
+  message.textContent="Please wait...";
+  try{
+    const response=await fetch("/api/"+authMode,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      credentials:"same-origin",
+      body:JSON.stringify({name,email,password})
+    });
+    const result=await response.json();
+    message.textContent=result.message || result.error || (response.ok ? "Success!" : "Request failed");
+  }catch(error){
+    message.textContent="Connection error. Please try again.";
+  }
+}
+</script>
+</body>
  
 </script></body></html>
