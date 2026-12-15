@@ -264,7 +264,10 @@ async function submitAuth(){
   message.textContent=result.message||(authMode==='signup'?'Account created successfully!':'Login successful!');
   if(authMode==='signup'){
    $('authPassword').value='';
-  }
+  } else {
+   $('authPassword').value='';
+   window.location.href='/dashboard.html';
+   }
  }catch(error){
   message.textContent=error.message||'Connection error. Please try again.';
  }finally{
