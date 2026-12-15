@@ -40,7 +40,7 @@ textarea::placeholder{color:#7083a5}
 .actions{display:flex;gap:10px;align-items:center;margin-top:13px;flex-wrap:wrap}
 .primary{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(100deg,#6c83ff,#42d9cb);color:#061020;font-weight:850;cursor:pointer}
 .primary:disabled{opacity:.55;cursor:wait}
-.secondary{border:1px solid var(--line);background:#111c33;color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer}
+.se condary{border:1px solid var(--line);background:#111c33;color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer}
 .note{color:var(--muted);font-size:12px;margin-top:12px}
 .result-empty{min-height:270px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
 .spark{font-size:34px;margin-bottom:10px}
@@ -425,9 +425,91 @@ function saveCurrentProject(){
  }
 }
 
+
 function openProject(id){
  const p=readProjects().find(x=>x.id===id);
  if(!p)return;
+
  currentProjectId=p.id;
  mode=p.mode==='improve'?'improve':'build';
- document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b
+
+ document.querySelectorAll('.mode').forEach(b=>{
+  b.classList.toggle('active',b.dataset.mode===mode);
+ });
+
+ $('prompt').value=p.prompt||'';
+
+ showGenerated({
+  title:p.title,
+  plan:p.plan,
+  html:p.html,
+  css:p.css,
+  js:p.js
+ });
+
+ $('saveStatus').textContent='Project loaded.';
+ closeProjects();
+}
+
+function renderProjects(){
+ const items=readProjects();
+ const list=$('projectList');
+
+ if(!items.length){
+  list.innerHTML='<div class="empty-projects">No saved projects yet.</div>';
+  return;
+ }
+
+ list.innerHTML='';
+
+ items.forEach(p=>{
+  const item=document.createElement('div');
+  item.className='project-item';
+
+  const title=document.createElement('strong');
+  title.textContent=p.title||'Untitled Project';
+
+  const meta=document.createElement('div');
+  meta.className='project-meta';
+  meta.textContent='Updated: '+new Date(p.updatedAt).toLocaleString();
+
+  const actions=document.createElement('div');
+  actions.className='project-item-actions';
+
+  const open=document.createElement('button');
+  open.className='secondary';
+  open.textContent='Open';
+  open.onclick=()=>openProject(p.id);
+
+  const remove=document.createElement('button');
+  remove.className='secondary danger-btn';
+  remove.textContent='Delete';
+  remove.onclick=()=>{
+   if(!confirm('Delete this project?'))return;
+   writeProjects(readProjects().filter(x=>x.id!==p.id));
+   renderProjects();
+  };
+
+  actions.append(open,remove);
+  item.append(title,meta,actions);
+  list.appendChild(item);
+ });
+}
+
+function closeProjects(){
+ $('projectsModal').classList.remove('open');
+}
+
+$('saveProject').addEventListener('click',saveCurrentProject);
+
+$('myProjects').addEventListener('click',()=>{
+ renderProjects();
+ $('projectsModal').classList.add('open');
+});
+
+$('closeProjects').addEventListener('click',closeProjects);
+
+$('projectsModal').addEventListener('click',e=>{
+ if(e.target===$('projectsModal'))closeProjects();
+});
+ 
