@@ -249,7 +249,7 @@ async function submitAuth(){
  message.textContent='Connecting...';
 
  try{
-  const response=await fetch('/api/'+authMode,{
+  const response=await fetch('https://selfcraft-ai-v2.mdnavas330.workers.dev/api/'+authMode,{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    credentials:'same-origin',
