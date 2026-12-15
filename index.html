@@ -282,7 +282,7 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{
 
 async function check(){
  try{
-  const r=await fetch('/api/health');
+  const r=await fetch('https://selfcraft-ai-v2.mdnavas330.workers.dev/api/health');
   const d=await r.json();
   $('apiStatus').textContent=d.ok?'● AI backend connected':'● Backend needs setup';
   $('apiStatus').style.color=d.ok?'var(--cyan)':'var(--danger)';
@@ -329,7 +329,7 @@ $('generate').addEventListener('click',async()=>{
  btn.textContent='Generating…';
  $('resultState').textContent='Working with AI';
  try{
-  const res=await fetch('/api/generate',{
+  const res=await fetch('https://selfcraft-ai-v2.mdnavas330.workers.dev/api/generate',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({prompt,mode})
